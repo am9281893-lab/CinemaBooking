@@ -1,0 +1,43 @@
+﻿@model Cinema
+@{
+    ViewData["Title"] = "Create Cinema";
+}
+
+<div class="card mb-3">
+    <div class="card-header">
+        <h5 class="mb-0">Create New Cinema</h5>
+    </div>
+    <div class="card-body bg-light">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" placeholder="e.g. Vox Cinema, IMAX..." />
+                <span asp-validation-for="Name" class="text-danger fs--1"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Address" class="form-label"></label>
+                <input asp-for="Address" class="form-control" placeholder="Cinema address..." />
+                <span asp-validation-for="Address" class="text-danger fs--1"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="3" placeholder="Short description..."></textarea>
+                <span asp-validation-for="Description" class="text-danger fs--1"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Cinema Logo</label>
+                <input type="file" name="logoFile" class="form-control" accept="image/*" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

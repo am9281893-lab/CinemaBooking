@@ -1,0 +1,47 @@
+﻿@model Cinema
+@{
+    ViewData["Title"] = "Edit Cinema";
+}
+
+<div class="card mb-3">
+    <div class="card-header">
+        <h5 class="mb-0">Edit Cinema</h5>
+    </div>
+    <div class="card-body bg-light">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="CinemaLogo" />
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger fs--1"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Address" class="form-label"></label>
+                <input asp-for="Address" class="form-control" />
+                <span asp-validation-for="Address" class="text-danger fs--1"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger fs--1"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label d-block">Current Logo</label>
+                <img src="~/images/cinemas/@Model.CinemaLogo" alt="@Model.Name" class="rounded mb-2" style="width: 80px; height: 80px; object-fit: cover;" />
+                <input type="file" name="logoFile" class="form-control" accept="image/*" />
+            </div>
+
+            <button type="submit" class="btn btn-warning">Update</button>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,49 @@
+﻿@model Actor
+@{
+    ViewData["Title"] = "Edit Actor";
+}
+
+<div class="card mb-3">
+    <div class="card-header">
+        <h5 class="mb-0">Edit Actor</h5>
+    </div>
+    <div class="card-body bg-light">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="ProfilePicture" />
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="FirstName" class="form-label"></label>
+                    <input asp-for="FirstName" class="form-control" />
+                    <span asp-validation-for="FirstName" class="text-danger fs--1"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="LastName" class="form-label"></label>
+                    <input asp-for="LastName" class="form-control" />
+                    <span asp-validation-for="LastName" class="text-danger fs--1"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Bio" class="form-label"></label>
+                <textarea asp-for="Bio" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Bio" class="text-danger fs--1"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label d-block">Current Photo</label>
+                <img src="~/images/actors/@Model.ProfilePicture" alt="@Model.FirstName @Model.LastName" class="rounded-circle mb-2" style="width: 80px; height: 80px; object-fit: cover;" />
+                <input type="file" name="profileFile" class="form-control" accept="image/*" />
+            </div>
+
+            <button type="submit" class="btn btn-warning">Update</button>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

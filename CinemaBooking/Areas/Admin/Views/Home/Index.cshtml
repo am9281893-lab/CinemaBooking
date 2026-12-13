@@ -1,0 +1,111 @@
+﻿@model IEnumerable<Movie>
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row g-3 mb-3">
+    <div class="col-sm-6 col-md-3">
+        <div class="card overflow-hidden" style="min-width: 12rem">
+            <div class="bg-holder bg-card" style="background-image:url(/assets/img/icons/spot-illustrations/corner-1.png);"></div>
+            <div class="card-body position-relative">
+                <h6>Categories</h6>
+                <div class="display-4 fs-4 mb-2 fw-normal font-sans-serif text-warning">@ViewBag.CategoriesCount</div>
+                <a class="fw-semi-bold fs--1 text-nowrap" asp-area="Admin" asp-controller="Category" asp-action="Index">
+                    View all<span class="fas fa-angle-right ms-1" data-fa-transform="down-1"></span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-md-3">
+        <div class="card overflow-hidden" style="min-width: 12rem">
+            <div class="bg-holder bg-card" style="background-image:url(/assets/img/icons/spot-illustrations/corner-2.png);"></div>
+            <div class="card-body position-relative">
+                <h6>Cinemas</h6>
+                <div class="display-4 fs-4 mb-2 fw-normal font-sans-serif text-info">@ViewBag.CinemasCount</div>
+                <a class="fw-semi-bold fs--1 text-nowrap" asp-area="Admin" asp-controller="Cinema" asp-action="Index">
+                    View all<span class="fas fa-angle-right ms-1" data-fa-transform="down-1"></span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-md-3">
+        <div class="card overflow-hidden" style="min-width: 12rem">
+            <div class="bg-holder bg-card" style="background-image:url(/assets/img/icons/spot-illustrations/corner-3.png);"></div>
+            <div class="card-body position-relative">
+                <h6>Actors</h6>
+                <div class="display-4 fs-4 mb-2 fw-normal font-sans-serif text-success">@ViewBag.ActorsCount</div>
+                <a class="fw-semi-bold fs--1 text-nowrap" asp-area="Admin" asp-controller="Actor" asp-action="Index">
+                    View all<span class="fas fa-angle-right ms-1" data-fa-transform="down-1"></span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-md-3">
+        <div class="card overflow-hidden" style="min-width: 12rem">
+            <div class="bg-holder bg-card" style="background-image:url(/assets/img/icons/spot-illustrations/corner-4.png);"></div>
+            <div class="card-body position-relative">
+                <h6>Movies</h6>
+                <div class="display-4 fs-4 mb-2 fw-normal font-sans-serif text-primary">@ViewBag.MoviesCount</div>
+                <a class="fw-semi-bold fs--1 text-nowrap" asp-area="Admin" asp-controller="Movie" asp-action="Index">
+                    View all<span class="fas fa-angle-right ms-1" data-fa-transform="down-1"></span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header">
+        <div class="row flex-between-center">
+            <div class="col-auto">
+                <h5 class="fs-0 mb-0">Latest Movies</h5>
+            </div>
+            <div class="col-auto">
+                <a asp-area="Admin" asp-controller="Movie" asp-action="Create" class="btn btn-falcon-primary btn-sm">+ Add Movie</a>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive scrollbar">
+            <table class="table table-sm table-striped fs--1 mb-0 overflow-hidden">
+                <thead class="bg-200 text-900">
+                    <tr>
+                        <th class="ps-3">Poster</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Cinema</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-3 align-middle">
+                                <img src="~/images/movies/@item.MainImg" alt="@item.Name" class="rounded" style="width: 40px; height: 55px; object-fit: cover;" />
+                            </td>
+                            <td class="align-middle fw-semi-bold">@item.Name</td>
+                            <td class="align-middle">@item.Category?.Name</td>
+                            <td class="align-middle">@item.Cinema?.Name</td>
+                            <td class="align-middle">@item.Price.ToString("C")</td>
+                            <td class="align-middle">
+                                @if (item.Status)
+                                {
+                                    <span class="badge badge-soft-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-soft-danger">Inactive</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
