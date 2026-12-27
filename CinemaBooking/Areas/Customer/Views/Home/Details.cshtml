@@ -1,0 +1,55 @@
+﻿@model CinemaBooking.Models.Movie
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="container py-5">
+    <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+        <div class="row g-0">
+            
+            <div class="col-md-4 bg-light d-flex align-items-center justify-content-center">
+                @if (!string.IsNullOrEmpty(Model.MainImg))
+                {
+                    <img src="~/images/movies/default-movie.png" class="img-fluid w-100 h-100 object-fit-cover" alt="@Model.Name" />
+                }
+                else
+                {
+                    <div class="text-muted py-5">No Image Available</div>
+                }
+            </div>
+
+            
+            <div class="col-md-8">
+                <div class="card-body p-4 p-md-5">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h2 class="fw-bold mb-0">@Model.Name</h2>
+                        <span class="badge bg-primary fs-6">@Model.Price.ToString("C")</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <span class="badge bg-secondary me-2">Category: @Model.Category?.Name</span>
+                        <span class="badge bg-dark">Cinema: @Model.Cinema?.Name</span>
+                    </div>
+
+                    <p class="text-muted mb-4">@Model.Description</p>
+
+                    <div class="row g-3 mb-4 small text-secondary">
+                        <div class="col-sm-6">
+                            <strong>Start Date:</strong> @Model.StartDate.ToString("dd MMM yyyy")
+                        </div>
+                        <div class="col-sm-6">
+                            <strong>End Date:</strong> @Model.EndDate.ToString("dd MMM yyyy")
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                            Back to List
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

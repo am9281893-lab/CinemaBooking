@@ -148,7 +148,12 @@ public class AccountController : Controller
             return View(forgetPasswordVM);
         }
 
-        var otpCount = _applicationUserOTPRepository.Get(e => e.ApplicationUserId == user.Id
+        var otp = new Random().Next(1000, 9999);
+        //var otp = Guid.NewGuid().ToString().Substring(0, 7); // another way
+
+        await _emailSender.SendEmailAsync(user.Email!, "Reset your password", $"use this otp: {otp} to reset your account");
+
+        var otpCount =  _applicationUserOTPRepository.Get(e => e.ApplicationUserId == user.Id
         && e.CreateAt >= DateTime.Now.AddHours(-24)).ToList().Count();
 
         if (otpCount > 5)
@@ -197,6 +202,8 @@ public class AccountController : Controller
             }
         }
 
+        //int triesCount = 0;
+        //Response.Cookies.Append("triesCount", triesCount.ToString());
 
         ModelState.AddModelError("otp", "invalid otp");
         return View(validateOTPVM);
