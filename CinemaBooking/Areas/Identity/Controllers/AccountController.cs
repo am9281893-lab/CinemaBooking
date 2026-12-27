@@ -148,12 +148,7 @@ public class AccountController : Controller
             return View(forgetPasswordVM);
         }
 
-        var otp = new Random().Next(100000, 999999);
-        //var otp = Guid.NewGuid().ToString().Substring(0, 7); // another way
-
-        await _emailSender.SendEmailAsync(user.Email!, "Reset your password", $"use this otp: {otp} to reset your account");
-
-        var otpCount =  _applicationUserOTPRepository.Get(e => e.ApplicationUserId == user.Id
+        var otpCount = _applicationUserOTPRepository.Get(e => e.ApplicationUserId == user.Id
         && e.CreateAt >= DateTime.Now.AddHours(-24)).ToList().Count();
 
         if (otpCount > 5)
