@@ -1,0 +1,58 @@
+@model CinemaBooking.ViewModels.ProfileVM
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <form asp-action="UpdateInfo">
+                <div class="card shadow-lg border-0 rounded-4">
+                    <div class="card-header text-white text-center py-4 rounded-top-4" style="background: linear-gradient(135deg, #0d6efd, #0a58ca);">
+                        <i class="bi bi-person-circle fs-1 d-block mb-2"></i>
+                        <h3 class="mb-0 fw-bold">My Profile</h3>
+                        <p class="mb-0 opacity-75 small">Your account information</p>
+                    </div>
+
+                    <div class="card-body p-4 p-md-5">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label asp-for="FirstName" class="form-label fw-semibold text-muted"></label>
+                                <div class="form-control bg-light py-2">@Model.FirstName</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="LastName" class="form-label fw-semibold text-muted"></label>
+                                <div class="form-control bg-light py-2">@Model.LastName</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="UserName" class="form-label fw-semibold text-muted"></label>
+                                <div class="form-control bg-light py-2">@Model.UserName</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label fw-semibold text-muted"></label>
+                                <div class="form-control bg-light py-2">@Model.Email</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="PhoneNumber" class="form-label fw-semibold"></label>
+                                <input class="form-control py-2" name="PhoneNumber" value="@(string.IsNullOrWhiteSpace(Model.PhoneNumber) ? "Not provided" : Model.PhoneNumber)">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Address" class="form-label fw-semibold"></label>
+                                <input class="form-control py-2" name="Address" value="@(string.IsNullOrWhiteSpace(Model.Address) ? "Not provided" : Model.Address)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer bg-light d-flex justify-content-between align-items-center py-3 rounded-bottom-4 border-0">
+                        <a asp-area="Customer" asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-house me-2"></i>Home
+                        </a>
+                        <input type="submit" value="Save" class="btn btn-primary">
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

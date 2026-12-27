@@ -1,0 +1,52 @@
+@model CinemaBooking.ViewModels.ValidateOTPVM
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-7 col-sm-10">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-white text-center py-4 rounded-top-4" style="background: linear-gradient(135deg, #0d6efd, #0a58ca);">
+                    <i class="bi bi-shield-check fs-1 d-block mb-2"></i>
+                    <h3 class="mb-0 fw-bold">Verify OTP</h3>
+                    <p class="mb-0 opacity-75 small">Enter the 4-digit code sent to your email</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form method="post">
+                        <div asp-validation-summary="All" class="text-danger"></div>
+
+                        <div class="mb-4">
+                            <label asp-for="OTP" class="form-label fw-semibold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="bi bi-123 text-muted"></i>
+                                </span>
+                                <input asp-for="OTP"
+                                       class="form-control border-start-0 ps-0 text-center fw-bold fs-5 letter-spacing"
+                                       placeholder="0000"
+                                       inputmode="numeric"
+                                       autocomplete="one-time-code"
+                                       maxlength="4" />
+                            </div>
+                            <span asp-validation-for="OTP" class="text-danger small"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold rounded-3">
+                            <i class="bi bi-check-circle me-2"></i>Verify Code
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card-footer bg-light text-center py-3 rounded-bottom-4 border-0">
+                    <small class="text-muted">
+                        Didn't receive the code?
+                        <a asp-action="ForgetPassword" class="text-primary fw-semibold text-decoration-none">Request another</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

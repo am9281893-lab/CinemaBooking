@@ -14,9 +14,9 @@ public class CategoryController : Controller
         _categoryRepo = categoryRepo;
     }
 
-    public async Task<IActionResult> Index(CancellationToken cancellationToken)
+    public IActionResult Index()
     {
-        var categories = await _categoryRepo.GetAsync(tracked: false, cancellationToken: cancellationToken);
+        var categories = _categoryRepo.Get(expression: null, isTracked: false);
         return View(categories);
     }
 
@@ -33,7 +33,7 @@ public class CategoryController : Controller
         if (!ModelState.IsValid)
             return View(category);
 
-        await _categoryRepo.AddAsync(category, cancellationToken);
+        await _categoryRepo.CreateAsync(category, cancellationToken);
         await _categoryRepo.CommitAsync(cancellationToken);
 
         TempData["Success"] = "Category created successfully!";
@@ -41,9 +41,9 @@ public class CategoryController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Edit(int id, CancellationToken cancellationToken)
+    public IActionResult Edit(int id)
     {
-        var category = await _categoryRepo.GetOneAsync(c => c.Id == id, cancellationToken: cancellationToken);
+        var category = _categoryRepo.GetOne(c => c.Id == id);
         if (category == null)
         {
             TempData["Error"] = "Category not found!";
@@ -60,7 +60,7 @@ public class CategoryController : Controller
         if (!ModelState.IsValid)
             return View(category);
 
-        _categoryRepo.Update(category);
+        _categoryRepo.Edit(category);
         await _categoryRepo.CommitAsync(cancellationToken);
 
         TempData["Success"] = "Category updated successfully!";
@@ -71,7 +71,7 @@ public class CategoryController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
     {
-        var category = await _categoryRepo.GetOneAsync(c => c.Id == id, cancellationToken: cancellationToken);
+        var category = _categoryRepo.GetOne(c => c.Id == id);
         if (category == null)
         {
             TempData["Error"] = "Category not found!";

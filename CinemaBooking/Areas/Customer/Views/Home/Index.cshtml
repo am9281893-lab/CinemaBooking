@@ -1,8 +1,165 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IEnumerable<CinemaBooking.Models.Movie>
+
+@{
+    ViewData["Title"] = "Now Showing";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<style>
+    .hero-section {
+        background: linear-gradient(to right, rgba(15, 16, 22, 0.95), rgba(15, 16, 22, 0.65)), url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+        padding: 90px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .filter-bar {
+        background-color: #181a24;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+    }
+
+    .movie-card {
+        background-color: #181a24;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        overflow: hidden;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+        .movie-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(229, 9, 20, 0.25);
+            border-color: rgba(229, 9, 20, 0.5);
+        }
+
+    .movie-poster {
+        height: 320px;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .price-badge {
+        background-color: #e50914;
+        color: #fff;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 8px;
+    }
+</style>
+
+<!-- Hero Banner -->
+<section class="hero-section">
+    <div class="container">
+        <div class="col-lg-7">
+            <span class="badge bg-danger text-uppercase mb-3 px-3 py-2">Unlimited Entertainment</span>
+            <h1 class="display-4 fw-bold text-white mb-3">Book Your Cinema Experience Online</h1>
+            <p class="lead text-secondary mb-4">
+                Discover the latest blockbusters, check showtimes across top cinemas, and reserve your seats in seconds.
+            </p>
+            <a href="#movies-section" class="btn btn-danger btn-lg px-4 fw-semibold">
+                <i class="fas fa-ticket-alt me-2"></i> Explore Movies
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Filter & Movies Grid -->
+<div class="container my-5" id="movies-section">
+    <!-- Filter Form -->
+    <form method="get" asp-action="Index" class="filter-bar p-4 mb-5">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label text-secondary small">Search Movie</label>
+                <input type="text" name="search" value="@ViewBag.Search" class="form-control bg-dark text-white border-secondary" placeholder="Enter movie title..." />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label text-secondary small">Category</label>
+                <select name="categoryId" class="form-select bg-dark text-white border-secondary">
+                    <option value="">All Categories</option>
+                    @if (ViewBag.Categories != null)
+                    {
+                        foreach (var cat in ViewBag.Categories)
+                        {
+                            <option value="@cat.Id" selected="@(ViewBag.SelectedCategory == cat.Id)">@cat.Name</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label text-secondary small">Cinema</label>
+                <select name="cinemaId" class="form-select bg-dark text-white border-secondary">
+                    <option value="">All Cinemas</option>
+                    @if (ViewBag.Cinemas != null)
+                    {
+                        foreach (var cinema in ViewBag.Cinemas)
+                        {
+                            <option value="@cinema.Id" selected="@(ViewBag.SelectedCinema == cinema.Id)">@cinema.Name</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-danger w-100 fw-semibold">
+                    <i class="fas fa-search"></i> Filter
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary" title="Reset">
+                    <i class="fas fa-undo"></i>
+                </a>
+            </div>
+        </div>
+    </form>
+
+    <!-- Section Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-white mb-0">
+            <span class="border-start border-4 border-danger ps-3">Now Showing</span>
+        </h3>
+        <span class="text-secondary">@Model.Count() Movies Found</span>
+    </div>
+
+    <!-- Movies Grid -->
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5 filter-bar">
+            <i class="fas fa-film fa-3x text-secondary mb-3"></i>
+            <h5 class="text-white">No movies available right now</h5>
+            <p class="text-secondary mb-0">Try clearing your filters or check back later for new releases.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var movie in Model)
+            {
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="movie-card h-100 d-flex flex-column">
+                        <div class="position-relative">
+                            <img src="~/images/movies/@movie.MainImg"
+                                 onerror="this.src='https://via.placeholder.com/400x600/181a24/ffffff?text=No+Poster'"
+                                 class="movie-poster" alt="@movie.Name" />
+                            <span class="price-badge position-absolute top-0 end-0 m-3">
+                                @movie.Price.ToString("C")
+                            </span>
+                        </div>
+
+                        <div class="p-3 d-flex flex-column flex-grow-1">
+                            <div class="mb-2">
+                                <span class="badge bg-secondary bg-opacity-25 text-info me-1">@movie.Category?.Name</span>
+                                <span class="badge bg-secondary bg-opacity-25 text-warning">
+                                    <i class="fas fa-map-marker-alt me-1"></i>@movie.Cinema?.Name
+                                </span>
+                            </div>
+
+                            <h5 class="card-title text-white fw-bold mb-2">@movie.Name</h5>
+
+                            <div class="mt-auto pt-3">
+                                <a asp-action="Details" asp-route-id="@movie.Id" class="btn btn-danger w-100 fw-semibold">
+                                    <i class="fas fa-ticket-alt me-1"></i> View &amp; Book
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
 </div>

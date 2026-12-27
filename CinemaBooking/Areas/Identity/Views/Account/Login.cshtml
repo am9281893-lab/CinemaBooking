@@ -1,0 +1,68 @@
+@model CinemaBooking.ViewModels.LoginVM
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-7 col-sm-10">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-white text-center py-4 rounded-top-4" style="background: linear-gradient(135deg, #0d6efd, #0a58ca);">
+                    <i class="bi bi-shield-lock-fill fs-1 d-block mb-2"></i>
+                    <h3 class="mb-0 fw-bold">Welcome Back</h3>
+                    <p class="mb-0 opacity-75 small">Sign in to your account</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form method="post">
+                        <div asp-validation-summary="All" class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="UserNameOrEmail" class="form-label fw-semibold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="bi bi-person text-muted"></i>
+                                </span>
+                                <input asp-for="UserNameOrEmail" class="form-control border-start-0 ps-0" placeholder="Username or email" />
+                            </div>
+                            <span asp-validation-for="UserNameOrEmail" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label fw-semibold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="bi bi-lock text-muted"></i>
+                                </span>
+                                <input asp-for="Password" class="form-control border-start-0 ps-0" placeholder="Enter your password" />
+                            </div>
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4 d-flex align-items-center justify-content-between">
+                            <div class="form-check">
+                                <input asp-for="RememberMe" class="form-check-input" id="rememberMe" />
+                                <label class="form-check-label text-muted" for="rememberMe">Remember me</label>
+                            </div>
+                            <a asp-action="ForgetPassword" class="text-primary fw-semibold text-decoration-none small">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold rounded-3">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card-footer bg-light text-center py-3 rounded-bottom-4 border-0">
+                    <small class="text-muted">
+                        Don't have an account?
+                        <a asp-action="Register" class="text-primary fw-semibold text-decoration-none">Create one</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+  
+    <partial name="_NotificationPartial" />
+}

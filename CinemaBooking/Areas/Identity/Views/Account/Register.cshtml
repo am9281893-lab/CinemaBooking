@@ -1,0 +1,131 @@
+@model CinemaBooking.ViewModels.RegisterVM
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+            <div class="card border-0 shadow-lg rounded-3">
+                <div class="card-header text-white text-center py-4 rounded-top-3" style="background: linear-gradient(135deg, #2563eb, #1d4ed8);">
+                    <i class="fa fa-user-plus fa-2x mb-2"></i>
+                    <h3 class="mb-1 fw-bold">Create Account</h3>
+                    <p class="mb-0 small opacity-75">Join us today — it's free</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Register">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3 small"></div>
+
+                        <!-- FirstName & LastName -->
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="FirstName" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0">
+                                        <i class="fa fa-user text-muted"></i>
+                                    </span>
+                                    <input asp-for="FirstName" class="form-control border-start-0 ps-0" placeholder="Enter first name" />
+                                </div>
+                                <span asp-validation-for="FirstName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="LastName" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0">
+                                        <i class="fa fa-user text-muted"></i>
+                                    </span>
+                                    <input asp-for="LastName" class="form-control border-start-0 ps-0" placeholder="Enter last name" />
+                                </div>
+                                <span asp-validation-for="LastName" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- UserName -->
+                        <div class="mt-3">
+                            <label asp-for="UserName" class="form-label fw-semibold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="fa fa-at text-muted"></i>
+                                </span>
+                                <input asp-for="UserName" class="form-control border-start-0 ps-0" placeholder="Enter username" />
+                            </div>
+                            <span asp-validation-for="UserName" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mt-3">
+                            <label asp-for="Email" class="form-label fw-semibold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="fa fa-envelope text-muted"></i>
+                                </span>
+                                <input asp-for="Email" class="form-control border-start-0 ps-0" placeholder="you@example.com" />
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Password & ConfirmPassword -->
+                        <div class="row g-3 mt-1">
+                            <div class="col-md-6">
+                                <label asp-for="Password" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0">
+                                        <i class="fa fa-lock text-muted"></i>
+                                    </span>
+                                    <input asp-for="Password" type="password" class="form-control border-start-0 ps-0" placeholder="Create a password" />
+                                </div>
+                                <span asp-validation-for="Password" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="ConfirmPassword" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0">
+                                        <i class="fa fa-lock text-muted"></i>
+                                    </span>
+                                    <input asp-for="ConfirmPassword" type="password" class="form-control border-start-0 ps-0" placeholder="Confirm your password" />
+                                </div>
+                                <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="mt-3">
+                            <label asp-for="Address" class="form-label fw-semibold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="fa fa-map-marker-alt text-muted"></i>
+                                </span>
+                                <input asp-for="Address" class="form-control border-start-0 ps-0" placeholder="Enter your address" />
+                            </div>
+                            <span asp-validation-for="Address" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg fw-semibold rounded-2 text-white">
+                                <i class="fa fa-user-plus me-2"></i>Create Account
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-footer bg-light text-center py-3 rounded-bottom-3 border-0">
+                    <span class="text-muted small">
+                        Already have an account?
+                        <a asp-action="Login" class="text-primary fw-semibold text-decoration-none">Sign in</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
