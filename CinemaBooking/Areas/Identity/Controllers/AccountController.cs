@@ -202,8 +202,6 @@ public class AccountController : Controller
             }
         }
 
-        //int triesCount = 0;
-        //Response.Cookies.Append("triesCount", triesCount.ToString());
 
         ModelState.AddModelError("otp", "invalid otp");
         return View(validateOTPVM);
